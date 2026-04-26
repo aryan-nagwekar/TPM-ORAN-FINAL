@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>O-RAN Trust Demo Dashboard</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="backdrop"></div>
+    <main class="shell">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Project Live Control Deck</p>
+          <h1>O-RAN Trust Gate Live Deck</h1>
+          <p class="hero-text">
+            Trigger clean traffic or live attacks, then watch integrity, freshness, and attestation react step by step in the browser.
+          </p>
+        </div>
+        <div class="hero-status">
+          <div class="status-pill" id="systemStatus">Standby</div>
+          <p id="statusCaption">Waiting for a scenario selection.</p>
+          <div class="source-switcher" id="sourceSwitcher"></div>
+          <p class="source-caption" id="sourceCaption">Local Project Simulator is active.</p>
+          <div class="status-grid">
+            <div class="status-card">
+              <p class="banner-label">VM Health</p>
+              <div class="health-inline">
+                <span class="status-pill health-pill health-unknown" id="vmHealthBadge">Health Unknown</span>
+                <span class="health-time" id="vmHealthTime"></span>
+              </div>
+              <p class="source-caption" id="vmHealthDetail">
+                Run a VM check to confirm SSH reachability and the TPM project path.
+              </p>
+            </div>
+          </div>
+          <div class="hero-actions">
+            <button class="ghost-button" id="resetButton" type="button">Reset Board</button>
+            <span class="results-path" id="resultsPath"></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="grid">
+        <section class="panel scenario-panel">
+          <div class="panel-header panel-header-split">
+            <div>
+              <h2>Attack Menu</h2>
+              <p>Pick the exact story you want to tell live.</p>
+            </div>
+            <button class="ghost-button accent-button" id="autoDemoButton" type="button">Start Auto Demo</button>
+          </div>
+          <p class="auto-demo-status" id="autoDemoStatus">
+            Run Clean Run, Tampering Attack, Replay Attack, and Untrusted State in one guided sequence.
+          </p>
+          <div class="scenario-list" id="scenarioList"></div>
+        </section>
+
+        <section class="panel center-panel">
+          <div class="panel-header">
+            <h2>Live Pipeline</h2>
+            <p id="runDescription">Choose a scenario to arm the live verifier pipeline.</p>
+          </div>
+          <div class="run-banner" id="runBanner">
+            <div>
+              <p class="banner-label">Current Scenario</p>
+              <h3 id="runTitle">No scenario running</h3>
+              <p class="run-source" id="runSource">Source: Local Project Simulator</p>
+            </div>
+            <div class="verdict-chip verdict-idle" id="verdictChip">Idle</div>
+          </div>
+
+          <div class="pipeline" id="pipeline"></div>
+
+          <div class="metrics-grid" id="metricsGrid">
+            <div class="metric-card">
+              <span>Sign</span>
+              <strong id="metricSign">-</strong>
+            </div>
+            <div class="metric-card">
+              <span>Quote</span>
+              <strong id="metricQuote">-</strong>
+            </div>
+            <div class="metric-card">
+              <span>Verify</span>
+              <strong id="metricVerify">-</strong>
+            </div>
+            <div class="metric-card">
+              <span>Total</span>
+              <strong id="metricTotal">-</strong>
+            </div>
+          </div>
+
+          <div class="evidence-grid">
+            <div class="evidence-card">
+              <p class="banner-label">Payload Focus</p>
+              <div id="payloadSummary" class="data-pile"></div>
+            </div>
+            <div class="evidence-card">
+              <p class="banner-label">Evidence</p>
+              <div id="evidenceSummary" class="data-pile"></div>
+            </div>
+            <div class="evidence-card">
+              <p class="banner-label">Evidence Diff</p>
+              <div id="evidenceDiff" class="diff-pile"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel feed-panel">
+          <div class="panel-header">
+            <h2>Threat Feed</h2>
+            <p>Streaming operator notes and verifier observations.</p>
+          </div>
+          <div class="feed-list" id="feedList"></div>
+        </section>
+      </section>
+
+      <section class="panel history-panel">
+        <div class="panel-header">
+          <h2>Run History</h2>
+          <p>Recent scenarios stay pinned here for quick comparison during Q&amp;A.</p>
+        </div>
+        <div class="history-grid" id="historyGrid"></div>
+      </section>
+    </main>
+
+    <template id="scenarioTemplate">
+      <article class="scenario-card">
+        <div class="scenario-copy">
+          <p class="scenario-theme"></p>
+          <h3></h3>
+          <p class="scenario-description"></p>
+        </div>
+        <div class="scenario-footer">
+          <span class="expected-outcome"></span>
+          <button type="button" class="run-button">Launch</button>
+        </div>
+      </article>
+    </template>
+
+    <template id="feedTemplate">
+      <article class="feed-entry">
+        <div class="feed-meta">
+          <span class="feed-level"></span>
+          <span class="feed-time"></span>
+        </div>
+        <h3 class="feed-title"></h3>
+        <p class="feed-detail"></p>
+      </article>
+    </template>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>

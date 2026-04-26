@@ -1,0 +1,40 @@
+# macOS / Python
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Secrets / credentials
+.env
+*.pem
+*.key
+*.pub
+credentials.json
+web_credentials.json
+*credential*
+*secret*
+*token*
+
+# TPM/runtime/generated files
+artifacts/
+logs/
+*.log
+*.sock
+tpm/
+keys/
+
+# Databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Big/generated documents
+*.pptx
+*.pdf
+*.zip
+
+# JS build/deps
+node_modules/
+dist/
+build/

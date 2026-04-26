@@ -1,0 +1,5 @@
+boot_chain=secure
+kernel=5.15.0-ranlab
+near_rt_ric=enabled
+measured_launch=channel-service-v1
+

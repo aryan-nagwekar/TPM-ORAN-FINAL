@@ -1,0 +1,9 @@
+{
+  "service_name": "channel-output-service",
+  "model_id": "rf-3dgs-lite",
+  "build_hash": "tampered-build-20260322",
+  "debug_shell_enabled": true,
+  "allowed_cells": ["DU-7", "DU-9"],
+  "signing_mode": "best-effort"
+}
+

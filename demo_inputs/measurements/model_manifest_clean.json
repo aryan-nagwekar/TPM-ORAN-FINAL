@@ -1,0 +1,6 @@
+{
+  "weights_digest": "8d85e2dfdd9e1f4f1a5c9e2dc7f4a2d31d3f3f37a3b4cc10df2f8bbcc4ab1721",
+  "quantization": "fp16",
+  "training_snapshot": "2026-02-10"
+}
+
